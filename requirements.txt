@@ -1,0 +1,17 @@
+flask
+pandas
+numpy
+plotly
+dash
+dash-bootstrap-components
+pdfplumber
+PyPDF2
+openpyxl
+xlsxwriter
+reportlab
+Pillow
+fuzzywuzzy
+python-levenshtein
+werkzeug
+requests
+kaleido

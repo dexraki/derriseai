@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Derrise</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1f1f23 50%, #18181b 100%);
+            color: #fafafa;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .firm-logo {
+            max-width: 100%;
+            height: auto;
+            max-height: 80px;
+            border-radius: 12px;
+            object-fit: contain;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .firm-logo:hover {
+            border-color: #2563eb;
+            transform: scale(1.02);
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-50%) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Main content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #2563eb 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #a1a1aa;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+        
+        /* Navigation cards grid */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .nav-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(39, 39, 42, 0.5);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            min-height: 200px;
+        }
+        
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.6s;
+        }
+        
+        .nav-card:hover::before {
+            left: 100%;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(37, 99, 235, 0.5);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+            background: rgba(24, 24, 27, 0.8);
+        }
+        
+        .card-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-icon {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+        
+        .withdrawal-icon {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+        
+        .mf-icon {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+        
+        .nav-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fafafa;
+        }
+        
+        .card-description {
+            color: #a1a1aa;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .card-arrow {
+            position: absolute;
+            top: 2.5rem;
+            right: 2.5rem;
+            font-size: 1.3rem;
+            color: #71717a;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-card:hover .card-arrow {
+            color: #2563eb;
+            transform: translate(4px, -4px);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .logout-btn {
+                position: static;
+                transform: none;
+                margin-top: 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-content {
+                padding: 3rem 1rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .nav-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .nav-card {
+                padding: 2rem;
+                min-height: 180px;
+            }
+            
+            .firm-logo {
+                max-height: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.75rem;
+            }
+            
+            .nav-card {
+                padding: 1.5rem;
+                min-height: 160px;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+            
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .firm-logo {
+                max-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                {% if logo %}
+                <img src="{{logo}}" alt="Firm Logo" class="firm-logo">
+                {% endif %}
+            </div>
+            <a href="/logout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Access all your financial tools and analytics from one place</p>
+
+        <section class="navigation-section">
+            <div class="nav-grid">
+                <a href="/portfolio/" class="nav-card">
+                    <div class="card-icon portfolio-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <i class="fas fa-arrow-up-right card-arrow"></i>
+                    <h3 class="card-title">Portfolio Analytics</h3>
+                    <p class="card-description">
+                        Comprehensive portfolio analysis with real-time performance tracking, 
+                        risk assessment, and detailed investment insights.
+                    </p>
+                </a>
+
+                <a href="/withdrawal" class="nav-card">
+                    <div class="card-icon withdrawal-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <i class="fas fa-arrow-up-right card-arrow"></i>
+                    <h3 class="card-title">Withdrawal Management</h3>
+                    <p class="card-description">
+                        Manage your withdrawals efficiently with automated calculations,
+                        tax optimization, and compliance tracking.
+                    </p>
+                </a>
+
+                <a href="/mf" class="nav-card">
+                    <div class="card-icon mf-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <i class="fas fa-arrow-up-right card-arrow"></i>
+                    <h3 class="card-title">Mutual Funds</h3>
+                    <p class="card-description">
+                        Advanced mutual fund analysis with performance comparisons,
+                        fund recommendations, and market trend analysis.
+                    </p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Add smooth scroll behavior for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+        
+        // Add click animation to nav cards
+        document.querySelectorAll('.nav-card').forEach(card => {
+            card.addEventListener('mousedown', function() {
+                this.style.transform = 'translateY(-6px) scale(0.98)';
+            });
+            
+            card.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-8px) scale(1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

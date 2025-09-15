@@ -1,0 +1,62 @@
+[
+  {
+    "username": "robin",
+    "password": "12345678",
+    "password_hashed": "pbkdf2:sha256:260000$robin$e1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2",
+    "status": 1,
+    "logo_page": "static/logos/pages/planwithrobin.png",
+    "logo_pdf": "static/logos/pdf/planwithrobinpdf.png",
+    "company_details": {
+      "name": "Plan With Robin",
+      "email": "contact@planwithrobin.in",
+      "contact": "+91 9665652923",
+      "website": "www.planwithrobin.in",
+      "accent_color": [0.00000, 0.44314, 0.73725]
+    }
+  },
+  {
+    "username": "demo",
+    "password": "demo1234",
+    "password_hashed": "pbkdf2:sha256:260000$demo$e1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2",
+    "status": 0,
+    "logo_page": "static/logos/pages/demo.png",
+    "logo_pdf": "static/logos/pdf/demo.png",
+    "company_details": {
+      "name": "Demo Company",
+      "email": "contact@demo.in",
+      "contact": "+91 0000000000",
+      "website": "www.demo.in",
+      "accent_color": [0.2, 0.4, 0.6]
+    }
+  },
+  {
+    "username": "synergy",
+    "password": "synergy1234",
+    "password_hashed": "pbkdf2:sha256:260000$synergy$e1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2",
+    "status": 1,
+    "logo_page": "static/logos/pages/synergy.png",
+    "logo_pdf": "static/logos/pdf/synergypdf.png",
+    "company_details": {
+      "name": "Synergy Financial",
+      "email": "info@synergyfinancial.in",
+      "contact": "+91 9876543210",
+      "website": "www.synergyfinancial.in",
+      "accent_color": [0.8, 0.2, 0.2]
+    }
+  },
+  {
+    "username": "planbee",
+    "password": "planbee1234",
+    "password_hashed": "pbkdf2:sha256:260000$planbee$e1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2",
+    "status": 1,
+    "logo_page": "static/logos/pages/planbee.jpg",
+    "logo_pdf": "static/logos/pdf/planbee.jpg",
+    "company_details": {
+      "name": "PlanBee Advisors",
+      "email": "support@planbee.in",
+      "contact": "+91 9123456789",
+      "website": "www.planbee.in",
+      "accent_color": [0.3, 0.6, 0.3]
+    }
+  }
+]
